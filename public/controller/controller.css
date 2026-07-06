@@ -1,0 +1,184 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #111;
+  color: #eee;
+  font-family: system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+
+#join-screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+/* [hidden] do UA stylesheet perderia pro display:flex acima; força aqui. */
+#join-screen[hidden] {
+  display: none;
+}
+
+#join-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#code-input {
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  width: 8ch;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #444;
+  background: #1c1c1c;
+  color: #eee;
+}
+
+#join-form button {
+  font-size: 1.1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  background: #3a7bd5;
+  color: white;
+  cursor: pointer;
+}
+
+#join-error {
+  color: #ff6b6b;
+  min-height: 1.2em;
+}
+
+#gamepad-screen {
+  height: 100%;
+  position: relative;
+}
+
+#rotate-hint {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: #111;
+  z-index: 10;
+}
+
+@media (orientation: portrait) {
+  #rotate-hint {
+    display: flex;
+  }
+  #pad {
+    visibility: hidden;
+  }
+}
+
+#pad {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 1.5rem 2rem;
+}
+
+#dpad {
+  position: relative;
+  width: 40vw;
+  max-width: 220px;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+
+#dpad button[data-button="UP"] { grid-area: 1 / 2; }
+#dpad button[data-button="LEFT"] { grid-area: 2 / 1; }
+#dpad button[data-button="RIGHT"] { grid-area: 2 / 3; }
+#dpad button[data-button="DOWN"] { grid-area: 3 / 2; }
+
+#shoulders {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+#face-buttons {
+  justify-self: end;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  align-content: center;
+  justify-items: center;
+}
+
+#face-buttons .face {
+  /* Tamanho fixo, sem vw: unidades de viewport variaram de forma
+     inconsistente entre modo retrato/paisagem/fullscreen em teste real. */
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  font-size: 1.7rem;
+}
+
+#face-buttons button[data-button="B"] { justify-self: start; }
+#face-buttons button[data-button="A"] { justify-self: end; }
+
+#system-buttons {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.5rem;
+}
+
+.pad-btn {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 0.6rem;
+  color: #eee;
+  font-size: 1.1rem;
+  font-weight: 700;
+  touch-action: none;
+}
+
+.pad-btn:active,
+.pad-btn.active {
+  background: #3a7bd5;
+}
+
+.shoulder {
+  padding: 0.5rem 1.2rem;
+}
+
+.system {
+  padding: 1rem 1.8rem;
+  font-size: 1.15rem;
+  min-width: 100px;
+}
+
+#connection-status {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-size: 0.75rem;
+  background: rgba(0, 128, 0, 0.7);
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.4rem;
+}

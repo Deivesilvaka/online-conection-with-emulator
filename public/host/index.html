@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Emulador GBA</title>
+  <link rel="stylesheet" href="/host.css?v=3" />
+</head>
+<body>
+  <main id="app">
+    <div id="screen-wrap">
+      <!-- EmulatorJS assume o controle deste div e renderiza seu próprio canvas dentro dele. -->
+      <div id="game"></div>
+
+      <div id="pairing-overlay">
+        <p>Código de pareamento</p>
+        <div id="pairing-code">------</div>
+        <p id="pairing-hint">Abra <strong id="pairing-url"></strong> no celular e digite o código.</p>
+        <p id="pairing-expiry"></p>
+      </div>
+
+      <div id="controller-status" hidden>Controle conectado</div>
+      <div id="network-status" hidden>Reconectando…</div>
+    </div>
+
+    <div id="toolbar">
+      <label id="rom-picker">
+        Carregar ROM
+        <input type="file" id="rom-input" accept=".gba,.gb,.gbc,.zip" hidden />
+      </label>
+      <button id="fullscreen-btn" type="button">Tela cheia</button>
+      <button id="new-code-btn" type="button">Gerar novo código</button>
+    </div>
+  </main>
+
+  <!-- Servido pelo próprio servidor Socket.IO, sem dependência de CDN externo. -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/host.js?v=3"></script>
+</body>
+</html>
